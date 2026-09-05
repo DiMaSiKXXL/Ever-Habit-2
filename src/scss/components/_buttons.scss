@@ -14,7 +14,7 @@
   }
 }
 
-.header-btn {
+.header-btn, .mark-btn {
   border: $border-width-medium solid var(--color-neutral-300);
   border-radius: $border-radius-md;
   @extend %flex-center;
@@ -27,4 +27,8 @@
   @include mobile {
     width: $size-3xl;
   }
+}
+
+.mark-btn {
+  border: $border-width-medium solid var(--color-neutral-200);
 }

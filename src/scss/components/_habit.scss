@@ -1,0 +1,63 @@
+.habit {
+  background-color: var(--color-neutral-600);
+  border-top-left-radius: calc($space-xs + 2px); // +2px чтобы скругление не выходило за границы шапки
+  border-top-right-radius: calc($space-xs + 2px);
+  border-end-start-radius: $space-xs;
+  border-end-end-radius: $space-xs;
+  
+  &__header {
+  }
+
+  &__body {
+  }
+
+  .header {
+    background-color: var(--color-neutral-500);
+    border: $border-width-thin solid var(--color-neutral-400);
+    padding: $space-sm;
+    line-height: 125%;
+
+    .left-side {
+    }
+
+    .right-side {
+    }
+
+    &__name {
+      font-weight: 700;
+      color: var(--color-neutral-50);
+    }
+
+    &__description {
+      font-size: var(--font-size-sm);
+      color: var(--color-neutral-100);
+    }
+  }
+
+  .body {
+    display: grid;
+    grid-template-columns: repeat(31, 1fr);
+    background-color: var(--color-neutral-600);
+    padding: $space-xs;
+    border-radius: $space-xs;
+    gap: $gap-medium;
+
+    &__cell {
+      width: 100%; height: 100%;
+      background-color: var(--color-neutral-800);
+      border-radius: $border-radius-sm;
+      font-size: var(--font-size-sm);
+      font-weight: 700;
+      color: var(--color-neutral-300);
+      @extend %flex-center;
+      padding: $space-2xs;
+      user-select: none;
+      cursor: pointer;
+      
+      &_active {
+        background-color: var(--color-neutral-200);
+        color: var(--color-neutral-600);
+      }
+    }
+  }
+}
