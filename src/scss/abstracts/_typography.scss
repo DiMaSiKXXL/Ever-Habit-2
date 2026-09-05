@@ -1,3 +1,18 @@
+@font-face {
+  font-family: "Inter";
+  src: local("Inter"),
+    url("../../assets/fonts/Inter/Inter_18pt-Regular.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Inter";
+  src: local("Inter"),
+    url("../../assets/fonts/Inter/Inter_18pt-Bold.woff2") format("woff2");
+  font-weight: bold;
+  font-style: normal;
+}
+
 $font-family-sans:
   "Inter",
   -apple-system,

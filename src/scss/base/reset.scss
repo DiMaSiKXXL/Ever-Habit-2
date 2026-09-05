@@ -1,3 +1,5 @@
+@use "../abstracts/typography" as *;
+
 *,
 *::before,
 *::after {
@@ -35,7 +37,7 @@ html,
 body {
   height: 100%;
   line-height: 1;
-  font-family: Arial; // Добавить шрифт
+  font-family: $font-family-sans;
 
   &:has(dialog[open]) {
     overflow: hidden;
