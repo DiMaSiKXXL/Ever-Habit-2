@@ -1,3 +1,7 @@
+import { addHabitToDOM, workArea, uploadMarksToHabit } from "./add-habit-to-dom.js";
+import { saveHabit } from "./save-habit.js";
+import { loadHabits } from "./load-habit.js";
+
 let habitDialog = document.getElementById("create-habit-dialog");
 let form = habitDialog.querySelector("form");
 let dialogOpenBtn = document.getElementById("create-habit-btn");
@@ -18,7 +22,7 @@ closeBtn.addEventListener("click", (e) => {
   habitDialog.close();
 });
 
-function returnHabitInfo() {
+export function returnHabitInfo() {
   if (nameInput.value === "") {
     console.log('Поле "Имя" не заполнено');
     return null;
@@ -41,6 +45,11 @@ createBtn.addEventListener("click", () => {
 
     habitDialog.close();
     form.reset();
+
+    addHabitToDOM(workArea, name, description);
+    uploadMarksToHabit();
+
+    saveHabit(habitData);
   }
 });
 
@@ -54,3 +63,14 @@ function closeOnBackDropClick({ currentTarget, target }) {
     dialogElement.close();
   }
 }
+
+function loadSavedHabits() {
+  loadHabits().then(habits => {
+    habits.forEach(habit => {
+      addHabitToDOM(workArea, habit.name, habit.description);
+      uploadMarksToHabit();
+    });
+  });
+}
+
+loadSavedHabits();
