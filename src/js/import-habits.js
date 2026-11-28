@@ -83,9 +83,13 @@ function putHabits(habits) {
 function renderHabits(habits) {
   workArea.innerHTML = "";
   habits.forEach((habit) => {
-    addHabitToDOM(workArea, habit.name, habit.description);
-    const newHabit = workArea.querySelector(".habit");
-    uploadMarksToHabit(newHabit);
+    const habitEl = addHabitToDOM(
+      workArea,
+      habit.name,
+      habit.description,
+      habit.id ?? null,
+    );
+    uploadMarksToHabit(habitEl);
   });
 }
 

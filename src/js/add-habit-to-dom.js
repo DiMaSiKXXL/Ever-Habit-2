@@ -5,10 +5,10 @@ export let now = new Date();
 export let currentYear = now.getFullYear();
 export let currentMonth = now.getMonth() + 1;
 
-export function addHabitToDOM(container, name, description) {
+export function addHabitToDOM(container, name, description, id = null) {
   container.insertAdjacentHTML(
     "afterbegin",
-    `<div class="habit">
+    `<div class="habit"${id != null ? ` data-id="${id}"` : ""}>
       <div class="habit__header header">
         <div class="left-side">
           <div class="header__name">${name}</div>
@@ -24,6 +24,15 @@ export function addHabitToDOM(container, name, description) {
               <use href="./src/assets/sprites/sprite.svg#mark"></use>
             </svg>
           </button>
+          <button
+            type="button"
+            class="btn trash-btn"
+            title="Удалить привычку"
+          >
+            <svg class="btn__svg">
+              <use href="./src/assets/sprites/sprite.svg#trash"></use>
+            </svg>
+          </button>
         </div>
       </div>
       <div class="habit__body body"></div>
@@ -31,8 +40,8 @@ export function addHabitToDOM(container, name, description) {
   );
 }
 
-export function uploadMarksToHabit() {
-  let habitBody = document.querySelector(".habit__body");
+export function uploadMarksToHabit(habitElement) {
+  const habitBody = document.querySelector(".habit__body");
   const dayInMonth = 31;
 
   for (let i = 1; i <= dayInMonth; i++) {

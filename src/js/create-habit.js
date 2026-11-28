@@ -37,20 +37,21 @@ export function returnHabitInfo() {
 // Закрыть диалог при клике на "Создать"
 createBtn.addEventListener("click", () => {
   const habitData = returnHabitInfo();
+  if (!habitData) return;
 
-  if (habitData) {
-    let { name, description } = habitData;
-    console.log(name);
-    console.log(description);
+  const { name, description } = habitData;
 
-    habitDialog.close();
-    form.reset();
+  habitDialog.close();
+  form.reset();
 
-    addHabitToDOM(workArea, name, description);
-    uploadMarksToHabit();
-
-    saveHabit(habitData);
-  }
+  saveHabit(habitData)
+    .then((id) => {
+      const habitEl = addHabitToDOM(workArea, name, description, id);
+      uploadMarksToHabit(habitEl);
+    })
+    .catch((err) => {
+      console.error("Не удалось сохранить привычку:", err);
+    });
 });
 
 // Закрыть диалог при клике вне формы
@@ -65,10 +66,15 @@ function closeOnBackDropClick({ currentTarget, target }) {
 }
 
 function loadSavedHabits() {
-  loadHabits().then(habits => {
-    habits.forEach(habit => {
-      addHabitToDOM(workArea, habit.name, habit.description);
-      uploadMarksToHabit();
+  loadHabits().then((habits) => {
+    habits.forEach((habit) => {
+      const habitEl = addHabitToDOM(
+        workArea,
+        habit.name,
+        habit.description,
+        habit.id,
+      );
+      uploadMarksToHabit(habitEl);
     });
   });
 }

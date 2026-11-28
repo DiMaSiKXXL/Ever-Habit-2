@@ -14,7 +14,7 @@
   }
 }
 
-.header-btn, .mark-btn, .data-transfer-btn {
+.header-btn, .mark-btn, .trash-btn, .data-transfer-btn {
   border: $border-width-medium solid var(--color-neutral-300);
   border-radius: $border-radius-md;
   @extend %flex-center;
@@ -31,6 +31,16 @@
 
 .mark-btn {
   border: $border-width-medium solid var(--color-neutral-200);
+}
+
+.trash-btn {
+  display: none;
+  opacity: 0;
+}
+
+.habit__header.active .trash-btn{
+  display: block;
+  opacity: 1;
 }
 
 .data-transfer {
