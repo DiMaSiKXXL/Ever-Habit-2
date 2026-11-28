@@ -14,7 +14,7 @@
   }
 }
 
-.header-btn, .mark-btn {
+.header-btn, .mark-btn, .data-transfer-btn {
   border: $border-width-medium solid var(--color-neutral-300);
   border-radius: $border-radius-md;
   @extend %flex-center;
@@ -31,4 +31,16 @@
 
 .mark-btn {
   border: $border-width-medium solid var(--color-neutral-200);
+}
+
+.data-transfer {
+  position: fixed;
+  bottom: 8px;
+  right: 8px;
+  display: flex;
+  gap: 8px;
+}
+
+#import-btn {
+  rotate: 180deg;
 }
