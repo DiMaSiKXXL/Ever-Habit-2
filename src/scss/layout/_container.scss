@@ -3,6 +3,10 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  
+  @include mobile-only {
+    padding-bottom: $safe-margin-bottom;
+  }
 
   //Временное решение
   @media (prefers-color-scheme: dark) {
