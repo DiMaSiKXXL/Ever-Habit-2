@@ -22,6 +22,7 @@ export function addHabitToDOM(container, name, description, id = null) {
           >
             <svg class="btn__svg">
               <use href="./src/assets/sprites/sprite.svg#mark"></use>
+              <use href="./src/assets/sprites/sprite.svg#mark"></use>
             </svg>
           </button>
           <button
@@ -47,7 +48,7 @@ export function uploadMarksToHabit(habitElement) {
   for (let i = 1; i <= dayInMonth; i++) {
     habitBody.insertAdjacentHTML(
       "beforeend",
-      `<div class="body__cell">${i}</div>`,
+      `<div class="body__cell" data-day="${i}">${i}</div>`,
     )
   }
 }

@@ -1,5 +1,6 @@
-import { openDB, STORE_NAME } from "./db.js";
+import { openDB, STORE_NAME, MARKS_STORE_NAME } from "./db.js";
 import { addHabitToDOM, workArea, uploadMarksToHabit } from "./add-habit-to-dom.js";
+import { applyAllMarks } from "./mark-habit.js";
 
 /**
  * Открывает файловый диалог и читает выбранный JSON.
@@ -35,38 +36,76 @@ function pickJsonFile() {
 }
 
 /**
- * Записывает массив привычек в IndexedDB.
- * Использует put, чтобы при совпадении id запись перезаписывалась,
- * а при отсутствии id — создавалась новая.
+ * Записывает привычки и возвращает карту oldId → newId.
+ * Если у привычки не было id — oldId будет null (сопоставлять нечего).
  * @param {Array} habits
- * @returns {Promise<Array>} массив id сохранённых записей
+ * @returns {Promise<Map<number|null, number>>}
  */
 function putHabits(habits) {
   return openDB().then((db) => {
     return new Promise((resolve, reject) => {
       const tx = db.transaction(STORE_NAME, "readwrite");
       const store = tx.objectStore(STORE_NAME);
-      const ids = [];
+      const idMap = new Map();
 
       habits.forEach((habit) => {
-        // Оставляем только поля, которые нас интересуют
         const record = {
           name: habit.name ?? "",
           description: habit.description ?? "",
           createdAt: habit.createdAt ?? Date.now(),
         };
-        // Если id есть — сохраняем его, чтобы не создавать дубликаты
-        if (typeof habit.id === "number") {
-          record.id = habit.id;
-        }
+        const oldId = typeof habit.id === "number" ? habit.id : null;
+        if (oldId !== null) record.id = oldId;
 
         const request = store.put(record);
-        request.onsuccess = () => ids.push(request.result);
+        request.onsuccess = () => {
+          idMap.set(oldId, request.result);
+        };
       });
 
       tx.oncomplete = () => {
         db.close();
-        resolve(ids);
+        resolve(idMap);
+      };
+      tx.onerror = () => {
+        db.close();
+        reject(tx.error);
+      };
+    });
+  });
+}
+
+/**
+ * Записывает отметки в IndexedDB с пересопоставлением id привычек.
+ * @param {Array<{date:string, habitIds:number[]}>} marks
+ * @param {Map<number|null, number>} idMap
+ * @returns {Promise<void>}
+ */
+function putMarks(marks, idMap) {
+  if (!Array.isArray(marks) || marks.length === 0) return Promise.resolve();
+
+  return openDB().then((db) => {
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(MARKS_STORE_NAME, "readwrite");
+      const store = tx.objectStore(MARKS_STORE_NAME);
+
+      marks.forEach((mark) => {
+        if (!mark || typeof mark.date !== "string") return;
+        const rawIds = Array.isArray(mark.habitIds) ? mark.habitIds : [];
+
+        // Пересопоставляем старые id → новые.
+        // Если oldId не было в файле (null) — таких записей в marks быть не должно,
+        // но на всякий случай отбрасываем.
+        const mappedIds = rawIds
+          .map((oldId) => idMap.get(oldId))
+          .filter((v) => typeof v === "number");
+
+        store.put({ date: mark.date, habitIds: mappedIds });
+      });
+
+      tx.oncomplete = () => {
+        db.close();
+        resolve();
       };
       tx.onerror = () => {
         db.close();
@@ -104,15 +143,18 @@ export async function importHabits() {
   if (!data) return;
 
   const habits = Array.isArray(data) ? data : data.habits;
+  const marks = Array.isArray(data?.marks) ? data.marks : [];   // ← старый формат → []
   if (!Array.isArray(habits)) {
     alert("Файл не содержит массива привычек.");
     return;
   }
 
   try {
-    await putHabits(habits);
+    const idMap = await putHabits(habits);
+    await putMarks(marks, idMap);
     renderHabits(habits);
-    alert(`Импортировано привычек: ${habits.length}`);
+    applyAllMarks();                                          // ← подсветка сразу
+    alert(`Импортировано привычек: ${habits.length}, отметок: ${marks.length}`);
   } catch (err) {
     console.error("Ошибка импорта привычек:", err);
     alert("Не удалось импортировать данные.");

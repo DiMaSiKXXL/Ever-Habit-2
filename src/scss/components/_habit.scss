@@ -76,7 +76,7 @@
         font-size: var(--font-size-xs);
       }
 
-      &_active {
+      &.is-marked {
         background-color: var(--color-neutral-200);
         color: var(--color-neutral-600);
       }

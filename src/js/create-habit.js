@@ -1,6 +1,11 @@
-import { addHabitToDOM, workArea, uploadMarksToHabit } from "./add-habit-to-dom.js";
+import {
+  addHabitToDOM,
+  workArea,
+  uploadMarksToHabit,
+} from "./add-habit-to-dom.js";
 import { saveHabit } from "./save-habit.js";
 import { loadHabits } from "./load-habit.js";
+import { applyAllMarks } from "./mark-habit.js";
 
 let habitDialog = document.getElementById("create-habit-dialog");
 let form = habitDialog.querySelector("form");
@@ -76,6 +81,7 @@ function loadSavedHabits() {
       );
       uploadMarksToHabit(habitEl);
     });
+    applyAllMarks();
   });
 }
 

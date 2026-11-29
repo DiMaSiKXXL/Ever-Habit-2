@@ -31,6 +31,19 @@
 
 .mark-btn {
   border: $border-width-medium solid var(--color-neutral-200);
+  position: relative;
+
+  &.is-marked {
+    .btn__svg {
+      & use:first-child {
+        transform: translateX(-3px);
+      }
+  
+      & use:last-child {
+        transform: translateX(3px);
+      }
+    }
+  }
 }
 
 .trash-btn {

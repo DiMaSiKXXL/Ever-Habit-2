@@ -1,8 +1,7 @@
-
-import { openDB, STORE_NAME } from "./db.js";
+import { openDB, STORE_NAME, MARKS_STORE_NAME } from "./db.js";
 
 /**
- * Читает все привычки из IndexedDB и отдаёт их массивом.
+ * Читает все привычки из IndexedDB.
  * @returns {Promise<Array>}
  */
 function getAllHabits() {
@@ -20,15 +19,34 @@ function getAllHabits() {
 }
 
 /**
- * Скачивает JSON-файл со всеми привычками.
+ * Читает все записи об отметках из IndexedDB.
+ * @returns {Promise<Array<{date:string, habitIds:number[]}>>}
+ */
+function getAllMarks() {
+  return openDB().then((db) => {
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(MARKS_STORE_NAME, "readonly");
+      const store = tx.objectStore(MARKS_STORE_NAME);
+      const request = store.getAll();
+
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+      tx.oncomplete = () => db.close();
+    });
+  });
+}
+
+/**
+ * Скачивает JSON-файл со всеми привычками и отметками.
  */
 export async function exportHabits() {
-  const habits = await getAllHabits();
+  const [habits, marks] = await Promise.all([getAllHabits(), getAllMarks()]);
 
   const data = {
-    version: 1,
+    version: 2,
     exportedAt: new Date().toISOString(),
     habits,
+    marks,
   };
 
   const json = JSON.stringify(data, null, 2);
