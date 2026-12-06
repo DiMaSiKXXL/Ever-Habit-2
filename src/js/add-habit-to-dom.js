@@ -24,6 +24,11 @@ export function addHabitToDOM(container, name, description, id = null) {
           <div class="header__description">${description}</div>
         </div>
         <div class="right-side">
+          <button type="button" class="btn month-picker-btn" title="Выбрать месяц">
+            <input type="month" class="month-picker-input" value="${dateStr}" />
+            <svg class="btn__svg"><use href="./src/assets/sprites/sprite.svg#calendar"></use></svg>
+            <span class="month-picker-btn__text">${getMonthName(now)}</span>
+          </button>
           <button
             type="button"
             class="btn mark-btn"
