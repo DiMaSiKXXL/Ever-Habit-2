@@ -1,5 +1,4 @@
 import { workArea } from "./add-habit-to-dom.js";
-import { saveHabitColor } from "./save-color.js"; // <--- Импортируем функцию
 
 const palette = document.getElementById("color-palette");
 const customInput = document.getElementById("custom-color-input");
@@ -21,9 +20,32 @@ function openPalette(button) {
   activeHabitId = habitEl.dataset.id;
   const rect = button.getBoundingClientRect();
 
+  // Сначала показываем палитру, чтобы узнать её реальную высоту
   palette.style.display = "grid";
-  palette.style.top = `${rect.bottom + window.scrollY + 8}px`;
-  palette.style.left = `${rect.right + window.scrollX - palette.offsetWidth}px`;
+  palette.style.top = "0px"; // Сбрасываем, чтобы не мешало замерам
+
+  const paletteHeight = palette.offsetHeight;
+  const windowHeight = window.innerHeight;
+  const spaceBelow = windowHeight - rect.bottom;
+
+  // Вычисляем позицию по вертикали
+  let topPosition;
+  if (spaceBelow < paletteHeight + 16) {
+    // Если снизу места нет, открываем над кнопкой
+    topPosition = rect.top + window.scrollY - paletteHeight - 8;
+  } else {
+    // Если снизу места достаточно, открываем под кнопкой
+    topPosition = rect.bottom + window.scrollY + 8;
+  }
+
+  // Вычисляем позицию по горизонтали (чтобы не вылезло за левый край)
+  let leftPosition = rect.right + window.scrollX - palette.offsetWidth;
+  if (leftPosition < 8) {
+    leftPosition = 8; // Отступ от левого края экрана
+  }
+
+  palette.style.top = `${topPosition}px`;
+  palette.style.left = `${leftPosition}px`;
 }
 
 function closePalette() {
@@ -36,30 +58,23 @@ function applyColorToHabit(colorValue) {
   const habitEl = document.querySelector(`.habit[data-id="${activeHabitId}"]`);
 
   if (habitEl) {
-    // 1. Применяем визуально
     habitEl.style.setProperty("--habit-color", colorValue);
-    // 2. Сохраняем в базу
-    saveHabitColor(Number(activeHabitId), colorValue).catch((err) => {
-      console.error("Не удалось сохранить цвет:", err);
-    });
   }
 }
 
 export function initColorPicker() {
-  // 1. Клик по кнопке-вызывателю (открытие/закрытие)
+  // 1. Клик по кнопке-вызывателю
   workArea.addEventListener("click", (event) => {
     const colorBtn = event.target.closest(".color-btn");
     if (colorBtn) togglePalette(colorBtn);
   });
 
-  // 2. Клик по готовому цвету в палитре
+  // 2. Клик по готовому цвету
   palette.addEventListener("click", (event) => {
     const swatch = event.target.closest(".color-palette__swatch");
-
     if (!swatch || swatch.classList.contains("color-palette__swatch_custom"))
       return;
 
-    // Берем переменную цвета из data-атрибута
     applyColorToHabit(`var(${swatch.dataset.color})`);
     closePalette();
   });
