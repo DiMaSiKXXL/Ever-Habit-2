@@ -12,6 +12,12 @@ html.dark-theme {
   --dialog-bg: var(--color-neutral-700);
   --dialog-color: var(--color-neutral-50);
 
+  --drop-zone-bg: var(--color-neutral-800);
+  --drop-zone__btn-bg: var(--color-neutral-400);
+  --drop-zone__btn-color: var(--color-neutral-800);
+  --drop-zone-dragover-bg: var(--color-neutral-600);
+  --drop-zone-color: var(--color-neutral-300);
+
   --form-input-bg: var(--color-neutral-600);
   --form-input-placeholder-color: var(--color-neutral-400);
 
