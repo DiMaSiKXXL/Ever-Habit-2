@@ -10,6 +10,7 @@ import { initDelete } from "./delete-habit.js";
 import { initMark } from "./mark-habit.js";
 import { initHabitArrows } from "./habit-arrows.js";
 import { initMonthPicker } from "./month-picker.js";
+import { initColorPicker } from "./color-picker.js";
 
 initExport();
 initImport();
@@ -18,3 +19,4 @@ initDelete();
 initMark();
 initHabitArrows();
 initMonthPicker();
+initColorPicker();

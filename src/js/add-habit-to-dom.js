@@ -42,6 +42,9 @@ export function addHabitToDOM(container, name, description, id = null) {
           <button type="button" class="btn trash-btn" title="Удалить привычку">
             <svg class="btn__svg"><use href="./src/assets/sprites/sprite.svg#trash"></use></svg>
           </button>
+          <button type="button" class="btn color-btn" title="Цвет привычки">
+            <div class="color-btn__center"></div>
+          </button>
         </div>
       </div>
       <div class="habit__body body"></div>

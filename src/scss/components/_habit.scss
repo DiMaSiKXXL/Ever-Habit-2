@@ -74,6 +74,26 @@
       display: block;
       opacity: 1;
     }
+
+    .color-btn {
+      $ring-size: 32px;
+      $center-size: 26px;
+
+      width: $ring-size; height: $ring-size;
+      background: #fff;
+      border-radius: 100%;
+      @extend %flex-center;
+      background: conic-gradient(red, orange, yellow, lime, cyan, blue, magenta, red);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 20px), #000 calc(100% - 20px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 20px), #000 calc(100% - 20px));
+      
+      &__center {
+        width: $center-size; height: $center-size;
+        background: var(--habit-header-bggggggg, var(--habit-header-bg));
+        border: $border-width-medium solid var(--habit-header-bg); //--цвет который подставится сюда от выбранного цвета хедера
+        border-radius: 50%;
+      }
+    }
   }
 
   .body {

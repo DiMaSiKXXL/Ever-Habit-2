@@ -70,10 +70,19 @@
         </button>
       </div>
 
-      <dialog class="dialog" aria-label="Создать привычку" id="create-habit-dialog">
+      <dialog
+        class="dialog"
+        aria-label="Создать привычку"
+        id="create-habit-dialog"
+      >
         <div class="dialog__wrapper">
           <h2 class="dialog__heading">Создать привычку</h2>
-          <form class="dialog__form form" method="dialog" id="createhabit-form" autocomplete="off">
+          <form
+            class="dialog__form form"
+            method="dialog"
+            id="createhabit-form"
+            autocomplete="off"
+          >
             <input
               class="form__input"
               id="habit-name-input"
@@ -92,19 +101,223 @@
                 class="buttons__btn buttons__btn_reset"
                 type="button"
                 id="cancel-create-habit-btn"
-              >Отменить</button>
+              >
+                Отменить
+              </button>
               <button
                 class="buttons__btn buttons__btn_submit"
                 type="submit"
                 id="submit-create-habit-btn"
-              >Создать</button>
+              >
+                Создать
+              </button>
             </div>
           </form>
         </div>
       </dialog>
 
+      <dialog class="dialog" id="import-dialog">
+        <div class="dialog__wrapper">
+          <h2 class="dialog__heading">Импорт</h2>
+          <p class="dialog__description">
+            Вы можете импортировать сюда файл сохранения из этого приложения, а
+            так же из приложения HabitKit
+          </p>
+
+          <div class="drop-zone" id="drop-zone">
+            <button class="drop-zone__btn" id="select-file-btn" type="button">
+              Выбрать файл
+            </button>
+            <p class="drop-zone__text">Или перетащите в это поле</p>
+            <input
+              type="file"
+              id="import-file-input"
+              accept=".json"
+              style="display: none"
+            />
+          </div>
+
+          <div class="buttons">
+            <button
+              class="buttons__btn buttons__btn_reset"
+              id="cancel-import-btn"
+              type="button"
+            >
+              Отмена
+            </button>
+          </div>
+        </div>
+      </dialog>
+
       <div class="_container">
         <div class="main"></div>
+      </div>
+      <div class="color-palette" id="color-palette">
+        <button
+          type="button"
+          class="color-palette__swatch"
+          style="background-color: var(--color-red-600)"
+          data-color="--color-red-600"
+        ></button>
+        <button
+          type="button"
+          class="color-palette__swatch"
+          style="background-color: var(--color-orange-600)"
+          data-color="--color-orange-600"
+        ></button>
+        <button
+          type="button"
+          class="color-palette__swatch"
+          style="background-color: var(--color-amber-600)"
+          data-color="--color-amber-600"
+        ></button>
+        <button
+          type="button"
+          class="color-palette__swatch"
+          style="background-color: var(--color-yellow-600)"
+          data-color="--color-yellow-600"
+        ></button>
+        <button
+          type="button"
+          class="color-palette__swatch"
+          style="background-color: var(--color-lime-600)"
+          data-color="--color-lime-600"
+        ></button>
+        <button
+          type="button"
+          class="color-palette__swatch"
+          style="background-color: var(--color-green-600)"
+          data-color="--color-green-600"
+        ></button>
+        <button
+          type="button"
+          class="color-palette__swatch"
+          style="background-color: var(--color-emerald-600)"
+          data-color="--color-emerald-600"
+        ></button>
+        <button
+          type="button"
+          class="color-palette__swatch"
+          style="background-color: var(--color-teal-600)"
+          data-color="--color-teal-600"
+        ></button>
+        <button
+          type="button"
+          class="color-palette__swatch"
+          style="background-color: var(--color-cyan-600)"
+          data-color="--color-cyan-600"
+        ></button>
+        <button
+          type="button"
+          class="color-palette__swatch"
+          style="background-color: var(--color-sky-600)"
+          data-color="--color-sky-600"
+        ></button>
+        <button
+          type="button"
+          class="color-palette__swatch"
+          style="background-color: var(--color-blue-600)"
+          data-color="--color-blue-600"
+        ></button>
+        <button
+          type="button"
+          class="color-palette__swatch"
+          style="background-color: var(--color-indigo-600)"
+          data-color="--color-indigo-600"
+        ></button>
+        <button
+          type="button"
+          class="color-palette__swatch"
+          style="background-color: var(--color-violet-600)"
+          data-color="--color-violet-600"
+        ></button>
+        <button
+          type="button"
+          class="color-palette__swatch"
+          style="background-color: var(--color-purple-600)"
+          data-color="--color-purple-600"
+        ></button>
+        <button
+          type="button"
+          class="color-palette__swatch"
+          style="background-color: var(--color-fuchsia-600)"
+          data-color="--color-fuchsia-600"
+        ></button>
+        <button
+          type="button"
+          class="color-palette__swatch"
+          style="background-color: var(--color-pink-600)"
+          data-color="--color-pink-600"
+        ></button>
+        <button
+          type="button"
+          class="color-palette__swatch"
+          style="background-color: var(--color-rose-600)"
+          data-color="--color-rose-600"
+        ></button>
+
+        <button
+          type="button"
+          class="color-palette__swatch"
+          style="background-color: var(--color-slate-500)"
+          data-color="--color-slate-500"
+        ></button>
+        <button
+          type="button"
+          class="color-palette__swatch"
+          style="background-color: var(--color-gray-500)"
+          data-color="--color-gray-500"
+        ></button>
+        <button
+          type="button"
+          class="color-palette__swatch"
+          style="background-color: var(--color-zinc-500)"
+          data-color="--color-zinc-500"
+        ></button>
+        <button
+          type="button"
+          class="color-palette__swatch"
+          style="background-color: var(--color-neutral-500)"
+          data-color="--color-neutral-500"
+        ></button>
+        <button
+          type="button"
+          class="color-palette__swatch"
+          style="background-color: var(--color-stone-500)"
+          data-color="--color-stone-500"
+        ></button>
+        <button
+          type="button"
+          class="color-palette__swatch"
+          style="background-color: var(--color-mauve-500)"
+          data-color="--color-mauve-500"
+        ></button>
+        <button
+          type="button"
+          class="color-palette__swatch"
+          style="background-color: var(--color-olive-500)"
+          data-color="--color-olive-500"
+        ></button>
+        <button
+          type="button"
+          class="color-palette__swatch"
+          style="background-color: var(--color-mist-500)"
+          data-color="--color-mist-500"
+        ></button>
+        <button
+          type="button"
+          class="color-palette__swatch"
+          style="background-color: var(--color-taupe-500)"
+          data-color="--color-taupe-500"
+        ></button>
+
+        <label class="color-palette__swatch_custom" title="Свой цвет">
+          <input
+            type="color"
+            class="color-palette__input"
+            id="custom-color-input"
+          />
+        </label>
       </div>
     </div>
     <script type="module" src="/src/js/main.js"></script>
