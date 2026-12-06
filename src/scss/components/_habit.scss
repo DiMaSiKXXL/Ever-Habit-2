@@ -1,4 +1,16 @@
 .habit {
+  // 1. Базовый цвет (выбранный пользователем или дефолтный)
+  --habit-base: var(--habit-color, var(--habit-default-color));
+
+  // 2. Вычисляем оттенки на основе базового цвета
+  --habit-bg: color-mix(in srgb, var(--habit-base), black 25%); // Тело темнее
+  --habit-header-bg: var(--habit-base); // Шапка ровно в цвет
+  --habit-header-border: color-mix(in srgb, var(--habit-base), black 15%);
+  
+  --habit-cell-bg: color-mix(in srgb, var(--habit-base), black 40%); // Ячейки самые темные
+  --habit-cell-marked-bg: color-mix(in srgb, var(--habit-base), white 60%); // Выполненные светлее
+  --habit-cell-marked-color: var(--color-black);
+
   position: relative;
   background-color: var(--habit-bg);
   border-top-left-radius: calc(
@@ -64,14 +76,18 @@
     }
 
     .trash-btn {
-      display: none;
-      opacity: 0;
       border: $border-width-medium solid var(--trash-btn-bg);
       border-radius: $border-radius-md;
     }
 
-    &.active .trash-btn {
-      display: block;
+    .trash-btn, .color-btn {
+      display: none;
+      opacity: 0;
+    }
+
+    &.active .trash-btn,
+    &.active .color-btn {
+      display: flex;
       opacity: 1;
     }
 
@@ -89,8 +105,8 @@
       
       &__center {
         width: $center-size; height: $center-size;
-        background: var(--habit-header-bggggggg, var(--habit-header-bg));
-        border: $border-width-medium solid var(--habit-header-bg); //--цвет который подставится сюда от выбранного цвета хедера
+        background: var(--habit-base);
+        border: $border-width-medium solid color-mix(in srgb, var(--habit-base), black 25%);
         border-radius: 50%;
       }
     }

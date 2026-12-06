@@ -1,15 +1,14 @@
 :root {
   // =-==-==-==-==-= Привычка =-==-==-==-==-=
-  --habit-bg: var(--color-neutral-600);
+  --habit-default-color: var(--color-neutral-500); // Цвет по умолчанию, если ничего не выбрано
+  
+  // Текст на шапке делаем всегда белым, чтобы он читался на любом цвете
+  --habit-header-name-color: var(--color-white); 
+  --habit-header-description-color: var(--color-neutral-200); 
 
-  --habit-header-bg: var(--color-neutral-500);
   --habit-header-border: var(--color-neutral-400);
-  --habit-header-name-color: var(--color-neutral-50);
-  --habit-header-description-color: var(--color-neutral-100);
-
-  --habit-cell-bg: var(--color-neutral-800);
+  
   --habit-cell-color: var(--color-neutral-300);
-  --habit-cell-marked-bg: var(--color-neutral-200);
   --habit-cell-marked-color: var(--color-neutral-600);
 
   // =-==-==-==-==-= Кнопки =-==-==-==-==-=

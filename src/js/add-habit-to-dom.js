@@ -2,16 +2,25 @@ import { getMonthName } from "./state.js";
 
 export let workArea = document.querySelector(".main");
 
-export function addHabitToDOM(container, name, description, id = null) {
+export function addHabitToDOM(
+  container,
+  name,
+  description,
+  id = null,
+  color = "",
+) {
   const temp = document.createElement("div");
 
   // По умолчанию каждая новая привычка открывается на текущем реальном месяце
   const now = new Date();
   const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
 
+  // Формируем инлайн-стиль, если цвет есть
+  const colorStyle = color ? `style="--habit-color: ${color};"` : "";
+
   temp.insertAdjacentHTML(
     "afterbegin",
-    `<div class="habit"${id != null ? ` data-id="${id}"` : ""} data-view-date="${dateStr}">
+    `<div class="habit"${id != null ? ` data-id="${id}"` : ""} data-view-date="${dateStr}" ${colorStyle}>
       <button type="button" class="habit__arrow habit__arrow_left" title="Предыдущий месяц" aria-label="Предыдущий месяц">
         <svg class="btn__svg"><use href="./src/assets/sprites/sprite.svg#arrow-left"></use></svg>
       </button>
