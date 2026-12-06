@@ -1,5 +1,9 @@
 import { openDB, STORE_NAME, MARKS_STORE_NAME } from "./db.js";
-import { addHabitToDOM, workArea, uploadMarksToHabit } from "./add-habit-to-dom.js";
+import {
+  addHabitToDOM,
+  workArea,
+  uploadMarksToHabit,
+} from "./add-habit-to-dom.js";
 import { applyAllMarks } from "./mark-habit.js";
 import { adaptHabitKitData } from "./habitkit-adapter.js";
 import { showToast } from "./toast.js";
@@ -35,7 +39,7 @@ function overwriteDatabase(habits, marks) {
           description: habit.description ?? "",
           createdAt: habit.createdAt ?? Date.now(),
         };
-        
+
         // Возвращаем оригинальный id из файла, чтобы отметки не сломались
         if (typeof habit.id === "number") {
           record.id = habit.id;
@@ -47,12 +51,12 @@ function overwriteDatabase(habits, marks) {
       // 3. Записываем новые отметки (id привычек уже совпадают с файлом)
       marks.forEach((mark) => {
         if (!mark || typeof mark.date !== "string") return;
-        
+
         const habitIds = Array.isArray(mark.habitIds) ? mark.habitIds : [];
-        
+
         // Пропускаем пустые отметки
         if (habitIds.length === 0) return;
-        
+
         marksStore.put({ date: mark.date, habitIds });
       });
 
@@ -61,7 +65,7 @@ function overwriteDatabase(habits, marks) {
         db.close();
         resolve();
       };
-      
+
       tx.onerror = () => {
         db.close();
         reject(tx.error);
@@ -82,6 +86,7 @@ function renderHabits(habits) {
       habit.name,
       habit.description,
       habit.id ?? null,
+      habit.color ?? "",
     );
     uploadMarksToHabit(habitEl);
   });
@@ -90,7 +95,7 @@ function renderHabits(habits) {
 /**
  * Обрабатывает прочитанный JSON файл, определяет его формат
  * и сохраняет данные в базу.
- * @param {Object} data 
+ * @param {Object} data
  */
 async function processImportedData(data) {
   let habits, marks;
@@ -108,7 +113,9 @@ async function processImportedData(data) {
     habits = adapted.habits;
     marks = adapted.marks;
   } else {
-    throw new Error("Неизвестный формат файла. Ожидается бэкап Ever Habit или HabitKit.");
+    throw new Error(
+      "Неизвестный формат файла. Ожидается бэкап Ever Habit или HabitKit.",
+    );
   }
 
   if (habits.length === 0) {
@@ -119,13 +126,13 @@ async function processImportedData(data) {
   await overwriteDatabase(habits, marks);
   renderHabits(habits);
   applyAllMarks();
-  
+
   showToast(`Успешно импортировано привычек: ${habits.length}`);
 }
 
 /**
  * Читает файл и передает его на обработку.
- * @param {File} file 
+ * @param {File} file
  */
 function handleFile(file) {
   if (!file || !file.name.endsWith(".json")) {
@@ -192,7 +199,7 @@ export function initImport() {
   dropZone.addEventListener("drop", (e) => {
     e.preventDefault();
     dropZone.classList.remove("drop-zone--dragover");
-    
+
     if (e.dataTransfer.files.length > 0) {
       handleFile(e.dataTransfer.files[0]);
     }

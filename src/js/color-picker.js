@@ -1,4 +1,5 @@
 import { workArea } from "./add-habit-to-dom.js";
+import { saveHabitColor } from "./save-color.js"; // <--- Импортируем функцию
 
 const palette = document.getElementById("color-palette");
 const customInput = document.getElementById("custom-color-input");
@@ -35,8 +36,12 @@ function applyColorToHabit(colorValue) {
   const habitEl = document.querySelector(`.habit[data-id="${activeHabitId}"]`);
 
   if (habitEl) {
-    // Устанавливаем переменную, всё остальное (фон, шапку, ячейки) сделает CSS через color-mix
+    // 1. Применяем визуально
     habitEl.style.setProperty("--habit-color", colorValue);
+    // 2. Сохраняем в базу
+    saveHabitColor(Number(activeHabitId), colorValue).catch((err) => {
+      console.error("Не удалось сохранить цвет:", err);
+    });
   }
 }
 
@@ -51,7 +56,6 @@ export function initColorPicker() {
   palette.addEventListener("click", (event) => {
     const swatch = event.target.closest(".color-palette__swatch");
 
-    // Если это кастомный инпут, пропускаем (им занимается событие 'input')
     if (!swatch || swatch.classList.contains("color-palette__swatch_custom"))
       return;
 

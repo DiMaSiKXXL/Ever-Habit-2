@@ -8,6 +8,7 @@ export function saveHabit(habit) {
       const request = store.add({
         name: habit.name,
         description: habit.description,
+        color: habit.color || "",
         createdAt: Date.now(),
       });
 
