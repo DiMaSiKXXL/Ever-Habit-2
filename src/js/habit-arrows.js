@@ -1,0 +1,30 @@
+import { workArea, uploadMarksToHabit, updateHabitMonthDisplay } from "./add-habit-to-dom.js";
+import { applyAllMarks } from "./mark-habit.js";
+
+export function initHabitArrows() {
+  workArea.addEventListener("click", (event) => {
+    const arrow = event.target.closest(".habit__arrow");
+    if (!arrow) return;
+
+    const habitEl = arrow.closest(".habit");
+    if (!habitEl) return;
+
+    const direction = arrow.classList.contains("habit__arrow_left") ? -1 : 1;
+    const dateStr = habitEl.dataset.viewDate;
+    const [year, month] = dateStr.split("-").map(Number);
+    
+    // Создаем дату на 1-е число месяца и меняем месяц
+    const newDate = new Date(year, month - 1 + direction, 1);
+    const newDateStr = `${newDate.getFullYear()}-${String(newDate.getMonth() + 1).padStart(2, "0")}`;
+    
+    // Сохраняем новую дату в привычку
+    habitEl.dataset.viewDate = newDateStr;
+
+    // Обновляем только эту привычку
+    updateHabitMonthDisplay(habitEl);
+    uploadMarksToHabit(habitEl);
+    
+    // Перекрашиваем отметки (функция applyAllMarks теперь должна уметь читать месяцы из data-view-date)
+    applyAllMarks();
+  });
+}

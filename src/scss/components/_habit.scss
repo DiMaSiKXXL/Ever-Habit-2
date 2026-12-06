@@ -1,6 +1,9 @@
 .habit {
-  background-color: var(--color-neutral-600);
-  border-top-left-radius: calc($space-xs + 2px); // +2px чтобы скругление не выходило за границы шапки
+  position: relative;
+  background-color: var(--habit-bg);
+  border-top-left-radius: calc(
+    $space-xs + 2px
+  ); // +2px чтобы скругление не выходило за границы шапки
   border-top-right-radius: calc($space-xs + 2px);
   border-end-start-radius: $space-xs;
   border-end-end-radius: $space-xs;
@@ -9,7 +12,7 @@
   &:not(:last-child) {
     margin: 0 0 $space-xs 0;
   }
-  
+
   &__header {
   }
 
@@ -17,8 +20,8 @@
   }
 
   .header {
-    background-color: var(--color-neutral-500);
-    border: $border-width-thin solid var(--color-neutral-400);
+    background-color: var(--habit-header-bg);
+    border: $border-width-thin solid var(--habit-header-border);
     border-radius: $border-radius-md;
     padding: $space-xs;
     line-height: 125%;
@@ -33,53 +36,126 @@
 
     &__name {
       font-weight: 700;
-      color: var(--color-neutral-50);
+      color: var(--habit-header-name-color);
     }
 
     &__description {
       font-size: var(--font-size-sm);
-      color: var(--color-neutral-100);
+      color: var(--habit-header-description-color);
+    }
+
+    .mark-btn {
+      border: $border-width-medium solid var(--mark-btn-bg);
+      border-radius: $border-radius-md;
+      position: relative;
+
+      &.is-marked {
+        .btn__svg {
+          & use:first-child {
+            transform: translateX(-3px);
+          }
+
+          & use:last-child {
+            transform: translateX(3px);
+          }
+        }
+      }
+    }
+
+    .trash-btn {
+      display: none;
+      opacity: 0;
+      border: $border-width-medium solid var(--trash-btn-bg);
+      border-radius: $border-radius-md;
+    }
+
+    &.active .trash-btn {
+      display: block;
+      opacity: 1;
     }
   }
 
   .body {
     display: grid;
     grid-template-columns: repeat(31, 1fr);
-    background-color: var(--color-neutral-600);
+    background-color: var(--habit-bg);
     padding: $space-xs;
     border-radius: $space-xs;
     gap: $gap-medium;
 
     &__cell {
-      width: 100%; height: 100%;
+      width: 100%;
+      height: 100%;
       aspect-ratio: 1 / 1;
-      background-color: var(--color-neutral-800);
+      background-color: var(--habit-cell-bg);
       border-radius: $border-radius-xs;
       font-weight: 700;
-      color: var(--color-neutral-300);
+      color: var(--habit-cell-color);
       @extend %flex-center;
       padding: $space-2xs;
       user-select: none;
       cursor: pointer;
-      
+
       @include mobile-only {
         font-size: 0;
       }
-      
+
       @include mobile {
         font-size: 0;
         min-height: $size-md;
-        aspect-ratio: auto
+        aspect-ratio: auto;
       }
-      
+
       @include tablet {
         font-size: var(--font-size-xs);
       }
 
       &.is-marked {
-        background-color: var(--color-neutral-200);
-        color: var(--color-neutral-600);
+        background-color: var(--habit-cell-marked-bg);
+        color: var(--habit-cell-marked-color);
+      }
+
+      &.is-inactive {
+        opacity: 0.5;
+        pointer-events: none;
       }
     }
+  }
+
+  &__arrow {
+    background: none;
+    visibility: hidden;
+    opacity: 0;
+    position: absolute;
+    top: 50%;
+    width: $size-md;
+    height: $size-md;
+    cursor: pointer;
+    transition:
+      visibility 0.3s,
+      opacity 0.3s;
+
+    &_left {
+      left: -$space-xs;
+      transform: translate(-100%, -50%);
+    }
+
+    &_right {
+      right: -$space-xs;
+      transform: translate(100%, -50%);
+    }
+
+    &:active {
+      scale: 90%;
+    }
+  }
+
+  &:hover &__arrow {
+    visibility: visible;
+    opacity: 1;
+    transition:
+      visibility 0.5s,
+      opacity 0.5s,
+      scale 0.15s;
   }
 }

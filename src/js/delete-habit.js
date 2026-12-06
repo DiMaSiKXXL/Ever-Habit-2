@@ -1,16 +1,47 @@
-import { openDB, STORE_NAME } from "./db.js";
+import { openDB, STORE_NAME, MARKS_STORE_NAME } from "./db.js";
 import { workArea } from "./add-habit-to-dom.js";
 
 export function deleteHabit(id) {
   return openDB().then((db) => {
     return new Promise((resolve, reject) => {
-      const tx = db.transaction(STORE_NAME, "readwrite");
-      const store = tx.objectStore(STORE_NAME);
-      const request = store.delete(id);
+      const tx = db.transaction([STORE_NAME, MARKS_STORE_NAME], "readwrite");
+      const habitsStore = tx.objectStore(STORE_NAME);
+      const marksStore = tx.objectStore(MARKS_STORE_NAME);
 
-      request.onsuccess = () => resolve();
-      request.onerror = () => reject(request.error);
-      tx.oncomplete = () => db.close();
+      // 1. Удаляем саму привычку
+      const deleteHabitReq = habitsStore.delete(id);
+      deleteHabitReq.onerror = () => reject(deleteHabitReq.error);
+
+      // 2. Читаем все отметки, чтобы почистить id
+      const getAllReq = marksStore.getAll();
+
+      getAllReq.onsuccess = () => {
+        const allMarks = getAllReq.result;
+
+        allMarks.forEach((mark) => {
+          if (mark.habitIds && mark.habitIds.includes(id)) {
+            mark.habitIds = mark.habitIds.filter((habitId) => habitId !== id);
+
+            if (mark.habitIds.length > 0) {
+              const putReq = marksStore.put(mark);
+              putReq.onerror = () => reject(putReq.error);
+            } else {
+              const delReq = marksStore.delete(mark.date);
+              delReq.onerror = () => reject(delReq.error);
+            }
+          }
+        });
+      };
+      getAllReq.onerror = () => reject(getAllReq.error);
+
+      tx.oncomplete = () => {
+        db.close();
+        resolve();
+      };
+      tx.onerror = () => {
+        db.close();
+        reject(tx.error);
+      };
     });
   });
 }

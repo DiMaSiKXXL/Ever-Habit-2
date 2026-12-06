@@ -29,7 +29,13 @@ function getAllMarks() {
       const store = tx.objectStore(MARKS_STORE_NAME);
       const request = store.getAll();
 
-      request.onsuccess = () => resolve(request.result);
+      request.onsuccess = () => {
+        const all = request.result;
+        const filtered = all.filter(
+          (m) => Array.isArray(m.habitIds) && m.habitIds.length > 0
+        );
+        resolve(filtered);
+      };
       request.onerror = () => reject(request.error);
       tx.oncomplete = () => db.close();
     });

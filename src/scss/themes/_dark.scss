@@ -1,45 +1,25 @@
 html.dark-theme {
-  .wrapper {
-    background-color: var(--color-neutral-800);
-    color: var(--color-neutral-50);
-  }
+  --btn-bg: var(--color-neutral-300);
+  --btn-color: var(--color-neutral-800);
+  --btn-hover-bg: var(--color-neutral-800);
+  --btn-hover-color: var(--color-neutral-200);
+  --btn-focus-outline: var(--color-neutral-400);
 
-  .dialog {
-    background: var(--color-neutral-700);
-    color: var(--color-neutral-50);
+  --data-transfer-btn-bg: var(--color-neutral-800);
+  --data-transfer-btn-border-color: var(--color-neutral-300);
+  --data-transfer-btn-svg-fill: var(--color-neutral-300);
 
-    &__heading {
-      color: var(--color-neutral-50);
-    }
-  }
+  --dialog-bg: var(--color-neutral-700);
+  --dialog-color: var(--color-neutral-50);
 
-  .form {
-    &__input {
-      background: var(--color-neutral-600);
+  --form-input-bg: var(--color-neutral-600);
+  --form-input-placeholder-color: var(--color-neutral-400);
 
-      &::placeholder {
-        color: var(--color-neutral-400);
-      }
-    }
-  }
+  --header-bg: var(--color-neutral-700);
+  --header-border: var(--color-neutral-600);
+  --header-btn-border: var(--color-neutral-300);
+  --header-icon-fill: var(--color-neutral-300);
 
-  .buttons {
-    &__btn {
-      &_reset,
-      &_submit {
-        background: var(--color-neutral-300);
-        color: var(--color-neutral-800);
-
-        &:focus,
-        &:hover {
-          background: var(--color-neutral-800);
-          color: var(--color-neutral-200);
-        }
-
-        &:focus {
-          outline: $border-width-medium solid var(--color-neutral-400);
-        }
-      }
-    }
-  }
+  --wrapper-bg: var(--color-neutral-800);
+  --wrapper-color: var(--color-neutral-50);
 }

@@ -5,6 +5,8 @@
   height: 100%;
   padding: 0;
   border-radius: $border-radius-sm;
+  background: var(--dialog-bg);
+  color: var(--dialog-color);
 
   @include tablet {
     width: $dialog-container-width;
@@ -37,6 +39,7 @@
       padding: $space-xs;
       border-radius: $border-radius-sm;
       font-size: var(--font-size-sm);
+      background: var(--form-input-bg);
 
       @include mobile-only {
         font-size: var(--font-size-base);
@@ -49,7 +52,7 @@
       }
 
       &::placeholder {
-        color: var(--color-neutral-500);
+        color: var(--form-input-placeholder-color);
       }
 
       &:focus {
@@ -75,31 +78,31 @@
     &__buttons {
       display: flex;
       gap: $space-xs;
+    }
+  }
 
-      .buttons {
-        &__btn {
-          width: 100%;
-          padding: $space-xs;
-          border-radius: $border-radius-sm;
-          font-size: var(--font-size-sm);
-          font-weight: 700;
+  .buttons {
+    &__btn {
+      width: 100%;
+      padding: $space-xs;
+      border-radius: $border-radius-sm;
+      font-size: var(--font-size-sm);
+      font-weight: 700;
 
-          @include mobile-only {
-            font-size: var(--font-size-base);
-            padding: $space-sm;
-          }
+      @include mobile-only {
+        font-size: var(--font-size-base);
+        padding: $space-sm;
+      }
 
-          @include mobile {
-            font-size: var(--font-size-base);
-            padding: $space-sm;
-          }
+      @include mobile {
+        font-size: var(--font-size-base);
+        padding: $space-sm;
+      }
 
-          &_reset,
-          &_submit {
-            &:focus {
-              outline-offset: $border-width-medium;
-            }
-          }
+      &_reset,
+      &_submit {
+        &:focus {
+          outline-offset: $border-width-medium;
         }
       }
     }

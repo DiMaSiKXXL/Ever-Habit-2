@@ -28,3 +28,20 @@ export function openDB() {
     request.onerror = () => reject(request.error);
   });
 }
+
+/**
+ * Полностью очищает указанный store.
+ * @param {IDBDatabase} db
+ * @param {string} storeName
+ * @returns {Promise<void>}
+ */
+export function clearStore(db, storeName) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(storeName, "readwrite");
+    const store = tx.objectStore(storeName);
+    const request = store.clear();
+
+    request.onsuccess = () => resolve();
+    request.onerror = () => reject(request.error);
+  });
+}

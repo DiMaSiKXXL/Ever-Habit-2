@@ -1,16 +1,14 @@
 .wrapper {
+  position: relative;
   min-height: 100%;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  
+  background-color: var(--wrapper-bg);
+  color: var(--wrapper-color);
+
   @include mobile-only {
     padding-bottom: $safe-margin-bottom;
-  }
-
-  //Временное решение
-  @media (prefers-color-scheme: dark) {
-    background-color: var(--color-neutral-800);
   }
 }
 
@@ -19,6 +17,22 @@
   max-width: $container-max-width;
   margin: 0 auto;
   padding: $space-2xs;
+
+  > .header {
+    background: var(--header-bg);
+    border: $border-width-thin solid var(--header-border);
+
+    .header-btn {
+      border: $border-width-medium solid var(--header-btn-border);
+      border-radius: $border-radius-md;
+    }
+
+    .btn {
+      &__svg {
+        fill: var(--header-icon-fill);
+      }
+    }
+  }
 
   @include laptop {
     padding: $space-xs;

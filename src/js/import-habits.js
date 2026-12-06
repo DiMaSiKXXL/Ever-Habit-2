@@ -36,77 +36,57 @@ function pickJsonFile() {
 }
 
 /**
- * Записывает привычки и возвращает карту oldId → newId.
- * Если у привычки не было id — oldId будет null (сопоставлять нечего).
+ * Полностью перезаписывает базу данных данными из бэкапа.
  * @param {Array} habits
- * @returns {Promise<Map<number|null, number>>}
+ * @param {Array} marks
+ * @returns {Promise<void>}
  */
-function putHabits(habits) {
+function overwriteDatabase(habits, marks) {
   return openDB().then((db) => {
     return new Promise((resolve, reject) => {
-      const tx = db.transaction(STORE_NAME, "readwrite");
-      const store = tx.objectStore(STORE_NAME);
-      const idMap = new Map();
+      // Одна транзакция сразу на оба store
+      const tx = db.transaction([STORE_NAME, MARKS_STORE_NAME], "readwrite");
+      const habitsStore = tx.objectStore(STORE_NAME);
+      const marksStore = tx.objectStore(MARKS_STORE_NAME);
 
+      // 1. Очищаем старые данные
+      habitsStore.clear();
+      marksStore.clear();
+
+      // 2. Записываем новые привычки (сохраняем их оригинальные id)
       habits.forEach((habit) => {
         const record = {
           name: habit.name ?? "",
           description: habit.description ?? "",
           createdAt: habit.createdAt ?? Date.now(),
         };
-        const oldId = typeof habit.id === "number" ? habit.id : null;
-        if (oldId !== null) record.id = oldId;
+        
+        // Возвращаем оригинальный id из файла, чтобы отметки не сломались
+        if (typeof habit.id === "number") {
+          record.id = habit.id;
+        }
 
-        const request = store.put(record);
-        request.onsuccess = () => {
-          idMap.set(oldId, request.result);
-        };
+        habitsStore.add(record);
       });
 
-      tx.oncomplete = () => {
-        db.close();
-        resolve(idMap);
-      };
-      tx.onerror = () => {
-        db.close();
-        reject(tx.error);
-      };
-    });
-  });
-}
-
-/**
- * Записывает отметки в IndexedDB с пересопоставлением id привычек.
- * @param {Array<{date:string, habitIds:number[]}>} marks
- * @param {Map<number|null, number>} idMap
- * @returns {Promise<void>}
- */
-function putMarks(marks, idMap) {
-  if (!Array.isArray(marks) || marks.length === 0) return Promise.resolve();
-
-  return openDB().then((db) => {
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction(MARKS_STORE_NAME, "readwrite");
-      const store = tx.objectStore(MARKS_STORE_NAME);
-
+      // 3. Записываем новые отметки (id привычек уже совпадают с файлом)
       marks.forEach((mark) => {
         if (!mark || typeof mark.date !== "string") return;
-        const rawIds = Array.isArray(mark.habitIds) ? mark.habitIds : [];
-
-        // Пересопоставляем старые id → новые.
-        // Если oldId не было в файле (null) — таких записей в marks быть не должно,
-        // но на всякий случай отбрасываем.
-        const mappedIds = rawIds
-          .map((oldId) => idMap.get(oldId))
-          .filter((v) => typeof v === "number");
-
-        store.put({ date: mark.date, habitIds: mappedIds });
+        
+        const habitIds = Array.isArray(mark.habitIds) ? mark.habitIds : [];
+        
+        // Пропускаем пустые отметки
+        if (habitIds.length === 0) return;
+        
+        marksStore.put({ date: mark.date, habitIds });
       });
 
+      // Ждем полного завершения транзакции
       tx.oncomplete = () => {
         db.close();
         resolve();
       };
+      
       tx.onerror = () => {
         db.close();
         reject(tx.error);
@@ -116,7 +96,7 @@ function putMarks(marks, idMap) {
 }
 
 /**
- * Полностью перерисовывает список привычек в DOM из массива.
+ * Полностью перерисовывает список привычек в DOM.
  * @param {Array} habits
  */
 function renderHabits(habits) {
@@ -133,27 +113,30 @@ function renderHabits(habits) {
 }
 
 /**
- * Импортирует привычки из выбранного JSON-файла:
+ * Импортирует привычки и отметки из выбранного JSON-файла:
  * 1) читает файл,
- * 2) пишет в IndexedDB,
- * 3) перерисовывает DOM.
+ * 2) полностью перезаписывает IndexedDB (очищает старые данные),
+ * 3) перерисовывает DOM и применяет отметки.
  */
 export async function importHabits() {
   const data = await pickJsonFile();
   if (!data) return;
 
   const habits = Array.isArray(data) ? data : data.habits;
-  const marks = Array.isArray(data?.marks) ? data.marks : [];   // ← старый формат → []
+  const marks = Array.isArray(data?.marks) ? data.marks : [];
+
   if (!Array.isArray(habits)) {
     alert("Файл не содержит массива привычек.");
     return;
   }
 
   try {
-    const idMap = await putHabits(habits);
-    await putMarks(marks, idMap);
+    await overwriteDatabase(habits, marks);
     renderHabits(habits);
-    applyAllMarks();                                          // ← подсветка сразу
+    
+    // applyAllMarks читает данные уже из обновленной базы
+    applyAllMarks();
+    
     alert(`Импортировано привычек: ${habits.length}, отметок: ${marks.length}`);
   } catch (err) {
     console.error("Ошибка импорта привычек:", err);
