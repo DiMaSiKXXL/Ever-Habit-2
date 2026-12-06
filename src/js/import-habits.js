@@ -1,39 +1,14 @@
 import { openDB, STORE_NAME, MARKS_STORE_NAME } from "./db.js";
 import { addHabitToDOM, workArea, uploadMarksToHabit } from "./add-habit-to-dom.js";
 import { applyAllMarks } from "./mark-habit.js";
+import { adaptHabitKitData } from "./habitkit-adapter.js";
+import { showToast } from "./toast.js";
 
-/**
- * Открывает файловый диалог и читает выбранный JSON.
- * @returns {Promise<object|null>}
- */
-function pickJsonFile() {
-  return new Promise((resolve) => {
-    const input = document.createElement("input");
-    input.type = "file";
-    input.accept = "application/json,.json";
-
-    input.addEventListener("change", () => {
-      const file = input.files && input.files[0];
-      if (!file) {
-        resolve(null);
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          resolve(JSON.parse(reader.result));
-        } catch (e) {
-          console.error("Некорректный JSON:", e);
-          resolve(null);
-        }
-      };
-      reader.onerror = () => resolve(null);
-      reader.readAsText(file);
-    });
-
-    input.click();
-  });
-}
+let importDialog = document.getElementById("import-dialog");
+let dropZone = document.getElementById("drop-zone");
+let fileInput = document.getElementById("import-file-input");
+let selectFileBtn = document.getElementById("select-file-btn");
+let cancelImportBtn = document.getElementById("cancel-import-btn");
 
 /**
  * Полностью перезаписывает базу данных данными из бэкапа.
@@ -113,48 +88,113 @@ function renderHabits(habits) {
 }
 
 /**
- * Импортирует привычки и отметки из выбранного JSON-файла:
- * 1) читает файл,
- * 2) полностью перезаписывает IndexedDB (очищает старые данные),
- * 3) перерисовывает DOM и применяет отметки.
+ * Обрабатывает прочитанный JSON файл, определяет его формат
+ * и сохраняет данные в базу.
+ * @param {Object} data 
  */
-export async function importHabits() {
-  const data = await pickJsonFile();
-  if (!data) return;
+async function processImportedData(data) {
+  let habits, marks;
 
-  const habits = Array.isArray(data) ? data : data.habits;
-  const marks = Array.isArray(data?.marks) ? data.marks : [];
-
-  if (!Array.isArray(habits)) {
-    alert("Файл не содержит массива привычек.");
-    return;
+  // Определяем формат: наше приложение или HabitKit
+  if (data.version === 2 && Array.isArray(data.marks)) {
+    // Наш формат
+    habits = Array.isArray(data.habits) ? data.habits : [];
+    marks = data.marks;
+  } else if (Array.isArray(data.completions)) {
+    // Формат HabitKit
+    console.log("Обнаружен формат HabitKit, конвертируем...");
+    const adapted = adaptHabitKitData(data);
+    if (!adapted) throw new Error("Не удалось распознать данные HabitKit");
+    habits = adapted.habits;
+    marks = adapted.marks;
+  } else {
+    throw new Error("Неизвестный формат файла. Ожидается бэкап Ever Habit или HabitKit.");
   }
 
-  try {
-    await overwriteDatabase(habits, marks);
-    renderHabits(habits);
-    
-    // applyAllMarks читает данные уже из обновленной базы
-    applyAllMarks();
-    
-    alert(`Импортировано привычек: ${habits.length}, отметок: ${marks.length}`);
-  } catch (err) {
-    console.error("Ошибка импорта привычек:", err);
-    alert("Не удалось импортировать данные.");
+  if (habits.length === 0) {
+    throw new Error("Файл не содержит активных привычек для импорта.");
   }
+
+  // Перезаписываем базу
+  await overwriteDatabase(habits, marks);
+  renderHabits(habits);
+  applyAllMarks();
+  
+  showToast(`Успешно импортировано привычек: ${habits.length}`);
 }
 
 /**
- * Вешает обработчик на кнопку импорта.
+ * Читает файл и передает его на обработку.
+ * @param {File} file 
+ */
+function handleFile(file) {
+  if (!file || !file.name.endsWith(".json")) {
+    alert("Пожалуйста, выберите JSON файл.");
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = async (e) => {
+    try {
+      const data = JSON.parse(e.target.result);
+      await processImportedData(data);
+      importDialog.close();
+    } catch (err) {
+      console.error("Ошибка импорта:", err);
+      alert("Ошибка импорта: " + err.message);
+    }
+  };
+  reader.readAsText(file);
+}
+
+/**
+ * Вешает обработчики на кнопки и зону Drag & Drop.
  */
 export function initImport() {
   const importBtn = document.getElementById("import-btn");
   if (!importBtn) return;
 
+  // Открытие диалога
   importBtn.addEventListener("click", () => {
-    importHabits().catch((err) => {
-      console.error("Ошибка импорта привычек:", err);
-      alert("Не удалось импортировать данные.");
-    });
+    importDialog.showModal();
+  });
+
+  // Закрытие диалога по кнопке "Отмена"
+  cancelImportBtn.addEventListener("click", () => {
+    importDialog.close();
+  });
+
+  // Клик по кнопке "Выбрать файл"
+  selectFileBtn.addEventListener("click", () => {
+    fileInput.click();
+  });
+
+  // Выбор файла через стандартный проводник
+  fileInput.addEventListener("change", (e) => {
+    if (e.target.files.length > 0) {
+      handleFile(e.target.files[0]);
+    }
+    fileInput.value = ""; // Сбрасываем input, чтобы можно было выбрать тот же файл снова
+  });
+
+  // Drag & Drop: подсветка при наведении
+  dropZone.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    dropZone.classList.add("drop-zone--dragover");
+  });
+
+  // Drag & Drop: убираем подсветку
+  dropZone.addEventListener("dragleave", () => {
+    dropZone.classList.remove("drop-zone--dragover");
+  });
+
+  // Drag & Drop: обработка броска файла
+  dropZone.addEventListener("drop", (e) => {
+    e.preventDefault();
+    dropZone.classList.remove("drop-zone--dragover");
+    
+    if (e.dataTransfer.files.length > 0) {
+      handleFile(e.dataTransfer.files[0]);
+    }
   });
 }

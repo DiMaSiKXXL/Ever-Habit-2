@@ -1,4 +1,5 @@
 import { openDB, STORE_NAME, MARKS_STORE_NAME } from "./db.js";
+import { showToast } from "./toast.js";
 
 /**
  * Читает все привычки из IndexedDB.
@@ -32,7 +33,7 @@ function getAllMarks() {
       request.onsuccess = () => {
         const all = request.result;
         const filtered = all.filter(
-          (m) => Array.isArray(m.habitIds) && m.habitIds.length > 0
+          (m) => Array.isArray(m.habitIds) && m.habitIds.length > 0,
         );
         resolve(filtered);
       };
@@ -44,6 +45,8 @@ function getAllMarks() {
 
 /**
  * Скачивает JSON-файл со всеми привычками и отметками.
+ * Использует File System Access API (с выбором имени и папки),
+ * если браузер его поддерживает. Иначе — обычное скачивание.
  */
 export async function exportHabits() {
   const [habits, marks] = await Promise.all([getAllHabits(), getAllMarks()]);
@@ -56,17 +59,56 @@ export async function exportHabits() {
   };
 
   const json = JSON.stringify(data, null, 2);
+  const defaultFilename = `habits-export-${new Date().toISOString().slice(0, 10)}.json`;
+
+  // Проверяем, поддерживает ли браузер современное API
+  if ("showSaveFilePicker" in window) {
+    try {
+      // Открываем проводник с дефолтным именем файла
+      const handle = await window.showSaveFilePicker({
+        suggestedName: defaultFilename,
+        types: [
+          {
+            description: "JSON файлы",
+            accept: { "application/json": [".json"] },
+          },
+        ],
+      });
+
+      // Создаем поток записи и пишем туда JSON
+      const writable = await handle.createWritable();
+      await writable.write(json);
+      await writable.close();
+
+      showToast("Данные успешно экспортированы");
+      return;
+
+    } catch (err) {
+      // Если пользователь нажал "Отмена" в диалоге выбора файла,
+      // просто прерываем сохранение без ошибки.
+      if (err.name === "AbortError") return;
+
+      // Если произошла другая ошибка — падаем в fallback ниже
+      console.warn(
+        "Не удалось сохранить через File System API, используем fallback",
+        err,
+      );
+    }
+  }
+
+  // FALLBACK: Старый способ через Blob и тег <a> (для Firefox/Safari)
   const blob = new Blob([json], { type: "application/json" });
   const url = URL.createObjectURL(blob);
 
   const a = document.createElement("a");
   a.href = url;
-  a.download = `habits-export-${new Date().toISOString().slice(0, 10)}.json`;
+  a.download = defaultFilename;
   document.body.appendChild(a);
   a.click();
   a.remove();
 
   URL.revokeObjectURL(url);
+  showToast("Данные успешно экспортированы");
 }
 
 /**

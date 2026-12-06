@@ -1,0 +1,43 @@
+.toast-container {
+  position: fixed;
+  bottom: $space-lg;
+  left: 50%;
+  transform: translateX(-50%);
+  @extend %flex-between-center;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.toast {
+  background-color: var(--color-neutral-300); //
+  color: var(--color-neutral-950); //
+  padding: $space-xs $space-md;
+  border-radius: $border-radius-md;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  
+  // Начальное состояние для анимации
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  
+  // Состояние видимости
+  &--visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  // Цветовые акценты для разных типов
+  &--success {
+    border: $border-width-medium solid var(--color-accent, #2ecc71);
+  }
+
+  &--error {
+    border: $border-width-medium solid var(--color-danger, #e74c3c);
+  }
+
+  &--info {
+    border: $border-width-medium solid var(--color-info, #3498db);
+  }
+}
