@@ -51,6 +51,7 @@
 
       &.is-marked {
         .btn__svg {
+          overflow: visible;
           & use:first-child {
             transform: translateX(-3px);
           }
