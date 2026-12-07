@@ -1,4 +1,8 @@
-import { workArea, uploadMarksToHabit, updateHabitMonthDisplay } from "./add-habit-to-dom.js";
+import {
+  workArea,
+  uploadMarksToHabit,
+  updateHabitMonthDisplay,
+} from "./add-habit-to-dom.js";
 import { applyAllMarks } from "./mark-habit.js";
 
 export function initMonthPicker() {
@@ -6,7 +10,7 @@ export function initMonthPicker() {
   workArea.addEventListener("click", (event) => {
     const pickerInput = event.target.closest(".month-picker-input");
     if (!pickerInput) return;
-    
+
     try {
       pickerInput.showPicker();
     } catch (e) {
@@ -28,7 +32,7 @@ export function initMonthPicker() {
     // Обновляем только эту привычку
     updateHabitMonthDisplay(habitEl);
     uploadMarksToHabit(habitEl);
-    
+
     // Перекрашиваем отметки
     applyAllMarks();
   });

@@ -10,8 +10,8 @@ export function adaptHabitKitData(rawData) {
   const marksByDate = new Map(); // date -> Set<number> (чтобы убрать дубликаты)
 
   // 1. Фильтруем привычки и создаем для них новые ID
-  const activeHabits = rawData.habits.filter(h => !h.archived);
-  
+  const activeHabits = rawData.habits.filter((h) => !h.archived);
+
   // Словарь: старый string ID -> новый числовой ID
   const idMap = new Map();
 
@@ -23,19 +23,19 @@ export function adaptHabitKitData(rawData) {
       id: newId,
       name: h.name || "Без названия",
       description: h.description || "",
-      createdAt: h.createdAt ? new Date(h.createdAt).getTime() : Date.now()
+      createdAt: h.createdAt ? new Date(h.createdAt).getTime() : Date.now(),
     });
   });
 
   // 2. Обрабатываем выполнения
   const completions = rawData.completions || [];
 
-  completions.forEach(c => {
+  completions.forEach((c) => {
     // Пропускаем нулевые отметки (невыполненные) и мульти-отметки
     if (!c.amountOfCompletions || c.amountOfCompletions === 0) return;
 
     const newHabitId = idMap.get(c.habitId);
-    
+
     // Если привычка была в архиве (её нет в idMap), пропускаем её отметки
     if (!newHabitId) return;
 
@@ -55,7 +55,7 @@ export function adaptHabitKitData(rawData) {
     if (habitIdSet.size > 0) {
       marks.push({
         date: date,
-        habitIds: Array.from(habitIdSet)
+        habitIds: Array.from(habitIdSet),
       });
     }
   });

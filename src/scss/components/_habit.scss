@@ -6,9 +6,17 @@
   --habit-bg: color-mix(in srgb, var(--habit-base), black 25%); // Тело темнее
   --habit-header-bg: var(--habit-base); // Шапка ровно в цвет
   --habit-header-border: color-mix(in srgb, var(--habit-base), black 15%);
-  
-  --habit-cell-bg: color-mix(in srgb, var(--habit-base), black 40%); // Ячейки самые темные
-  --habit-cell-marked-bg: color-mix(in srgb, var(--habit-base), white 60%); // Выполненные светлее
+
+  --habit-cell-bg: color-mix(
+    in srgb,
+    var(--habit-base),
+    black 40%
+  ); // Ячейки самые темные
+  --habit-cell-marked-bg: color-mix(
+    in srgb,
+    var(--habit-base),
+    white 60%
+  ); // Выполненные светлее
   --habit-cell-marked-color: var(--color-black);
 
   position: relative;
@@ -80,7 +88,8 @@
       border-radius: $border-radius-md;
     }
 
-    .trash-btn, .color-btn {
+    .trash-btn,
+    .color-btn {
       display: none;
       opacity: 0;
     }
@@ -95,18 +104,38 @@
       $ring-size: 32px;
       $center-size: 26px;
 
-      width: $ring-size; height: $ring-size;
+      width: $ring-size;
+      height: $ring-size;
       background: #fff;
       border-radius: 100%;
       @extend %flex-center;
-      background: conic-gradient(red, orange, yellow, lime, cyan, blue, magenta, red);
-      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 20px), #000 calc(100% - 20px));
-      mask: radial-gradient(farthest-side, transparent calc(100% - 20px), #000 calc(100% - 20px));
-      
+      background: conic-gradient(
+        red,
+        orange,
+        yellow,
+        lime,
+        cyan,
+        blue,
+        magenta,
+        red
+      );
+      -webkit-mask: radial-gradient(
+        farthest-side,
+        transparent calc(100% - 20px),
+        #000 calc(100% - 20px)
+      );
+      mask: radial-gradient(
+        farthest-side,
+        transparent calc(100% - 20px),
+        #000 calc(100% - 20px)
+      );
+
       &__center {
-        width: $center-size; height: $center-size;
+        width: $center-size;
+        height: $center-size;
         background: var(--habit-base);
-        border: $border-width-medium solid color-mix(in srgb, var(--habit-base), black 25%);
+        border: $border-width-medium solid
+          color-mix(in srgb, var(--habit-base), black 25%);
         border-radius: 50%;
       }
     }

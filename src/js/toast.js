@@ -4,13 +4,14 @@
  * @param {string} [type="success"] — тип уведомления ("success", "error", "info")
  */
 export function showToast(message, type = "success") {
-  const container = document.querySelector(".toast-container") || createToastContainer();
+  const container =
+    document.querySelector(".toast-container") || createToastContainer();
 
   // Создаем элемент тоста
   const toast = document.createElement("div");
   toast.className = `toast toast--${type}`;
   toast.textContent = message;
-  
+
   container.appendChild(toast);
 
   // Даем браузеру отрисовать элемент (чтобы анимация сработала)
@@ -21,11 +22,15 @@ export function showToast(message, type = "success") {
   // Удаляем через 2 секунды
   setTimeout(() => {
     toast.classList.remove("toast--visible");
-    
+
     // Удаляем элемент из DOM после завершения анимации исчезновения
-    toast.addEventListener("transitionend", () => {
-      toast.remove();
-    }, { once: true });
+    toast.addEventListener(
+      "transitionend",
+      () => {
+        toast.remove();
+      },
+      { once: true },
+    );
   }, 2000);
 }
 

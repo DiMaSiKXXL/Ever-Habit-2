@@ -78,7 +78,7 @@ function loadSavedHabits() {
         habit.name,
         habit.description,
         habit.id,
-        habit.color
+        habit.color,
       );
       uploadMarksToHabit(habitEl);
     });
