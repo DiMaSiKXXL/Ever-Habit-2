@@ -1,5 +1,7 @@
 import { getMonthName } from "./state.js";
 
+const spriteUrl = `${import.meta.env.BASE_URL}sprite.svg`;
+
 export let workArea = document.querySelector(".main");
 
 export function addHabitToDOM(
@@ -22,10 +24,10 @@ export function addHabitToDOM(
     "afterbegin",
     `<div class="habit"${id != null ? ` data-id="${id}"` : ""} data-view-date="${dateStr}" ${colorStyle}>
       <button type="button" class="habit__arrow habit__arrow_left" title="Предыдущий месяц" aria-label="Предыдущий месяц">
-        <svg class="btn__svg"><use href="./src/assets/sprites/sprite.svg#arrow-left"></use></svg>
+        <svg class="btn__svg"><use href="${spriteUrl}#arrow-left"></use></svg>
       </button>
       <button type="button" class="habit__arrow habit__arrow_right" title="Следующий месяц" aria-label="Следующий месяц">
-        <svg class="btn__svg"><use href="./src/assets/sprites/sprite.svg#arrow-right"></use></svg>
+        <svg class="btn__svg"><use href="${spriteUrl}#arrow-right"></use></svg>
       </button>
       <div class="habit__header header">
         <div class="left-side">
@@ -35,7 +37,7 @@ export function addHabitToDOM(
         <div class="right-side">
           <button type="button" class="btn month-picker-btn" title="Выбрать месяц">
             <input type="month" class="month-picker-input" value="${dateStr}" />
-            <svg class="btn__svg"><use href="./src/assets/sprites/sprite.svg#calendar"></use></svg>
+            <svg class="btn__svg"><use href="${spriteUrl}#calendar"></use></svg>
             <span class="month-picker-btn__text">${getMonthName(now)}</span>
           </button>
           <button
@@ -44,12 +46,12 @@ export function addHabitToDOM(
             title="Отметить выполнение"
           >
             <svg class="btn__svg">
-              <use href="./src/assets/sprites/sprite.svg#mark"></use>
-              <use href="./src/assets/sprites/sprite.svg#mark"></use>
+              <use href="${spriteUrl}#mark"></use>
+              <use href="${spriteUrl}#mark"></use>
             </svg>
           </button>
           <button type="button" class="btn trash-btn" title="Удалить привычку">
-            <svg class="btn__svg"><use href="./src/assets/sprites/sprite.svg#trash"></use></svg>
+            <svg class="btn__svg"><use href="${spriteUrl}#trash"></use></svg>
           </button>
           <button type="button" class="btn color-btn" title="Цвет привычки">
             <div class="color-btn__center"></div>
