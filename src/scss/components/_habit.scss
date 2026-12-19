@@ -100,6 +100,11 @@
       opacity: 1;
     }
 
+    &.active .mark-btn,
+    &.active .month-picker-btn {
+      display: none;
+    }
+
     .color-btn {
       $ring-size: 32px;
       $center-size: 26px;
