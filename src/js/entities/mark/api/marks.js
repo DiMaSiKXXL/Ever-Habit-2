@@ -1,4 +1,4 @@
-import { openDB, MARKS_STORE_NAME } from "./db.js";
+import { openDB, MARKS_STORE_NAME } from "@/js/shared/db/db.js";
 
 /**
  * Локальная дата в формате yyyy-mm-dd.

@@ -2,8 +2,8 @@ import {
   workArea,
   uploadMarksToHabit,
   updateHabitMonthDisplay,
-} from "./add-habit-to-dom.js";
-import { applyAllMarks } from "./mark-habit.js";
+} from "@/js/entities/habit/ui/add-habit-to-dom.js";
+import { applyAllMarks } from "@/js/entities/mark/ui/mark-habit.js";
 
 export function initHabitArrows() {
   workArea.addEventListener("click", (event) => {

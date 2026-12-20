@@ -2,10 +2,10 @@ import {
   addHabitToDOM,
   workArea,
   uploadMarksToHabit,
-} from "./add-habit-to-dom.js";
-import { saveHabit } from "./save-habit.js";
-import { loadHabits } from "./load-habit.js";
-import { applyAllMarks } from "./mark-habit.js";
+} from "@/js/entities/habit/ui/add-habit-to-dom.js";
+import { saveHabit } from "@/js/entities/habit/api/save-habit.js";
+import { loadHabits } from "@/js/entities/habit/api/load-habit.js";
+import { applyAllMarks } from "@/js/entities/mark/ui/mark-habit.js";
 
 let habitDialog = document.getElementById("create-habit-dialog");
 let form = habitDialog.querySelector("form");

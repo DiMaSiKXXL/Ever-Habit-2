@@ -1,10 +1,10 @@
-import { workArea } from "./add-habit-to-dom.js";
+import { workArea } from "@/js/entities/habit/ui/add-habit-to-dom.js";
 import {
   toggleMark,
   getAllMarks,
   formatDate,
   getTodayDayNumber,
-} from "./marks.js";
+} from "@/js/entities/mark/api/marks.js";
 
 export function initMark() {
   workArea.addEventListener("click", (event) => {

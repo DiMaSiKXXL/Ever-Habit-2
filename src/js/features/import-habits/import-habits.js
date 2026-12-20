@@ -1,12 +1,12 @@
-import { openDB, STORE_NAME, MARKS_STORE_NAME } from "./db.js";
+import { openDB, STORE_NAME, MARKS_STORE_NAME } from "@/js/shared/db/db.js";
 import {
   addHabitToDOM,
   workArea,
   uploadMarksToHabit,
-} from "./add-habit-to-dom.js";
-import { applyAllMarks } from "./mark-habit.js";
-import { adaptHabitKitData } from "./habitkit-adapter.js";
-import { showToast } from "./toast.js";
+} from "@/js/entities/habit/ui/add-habit-to-dom.js";
+import { applyAllMarks } from "@/js/entities/mark/ui/mark-habit.js";
+import { adaptHabitKitData } from "@/js/features/import-habits/habitkit-adapter.js";
+import { showToast } from "@/js/shared/ui/toast.js";
 
 let importDialog = document.getElementById("import-dialog");
 let dropZone = document.getElementById("drop-zone");

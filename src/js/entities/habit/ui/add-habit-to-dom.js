@@ -1,4 +1,4 @@
-import { getMonthName } from "./state.js";
+import { getMonthName } from "@/js/shared/lib/date-utils.js";
 
 const spriteUrl = `${import.meta.env.BASE_URL}sprite.svg`;
 

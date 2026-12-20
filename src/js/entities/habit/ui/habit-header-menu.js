@@ -1,4 +1,4 @@
-import { workArea } from "./add-habit-to-dom.js";
+import { workArea } from "@/js/entities/habit/ui/add-habit-to-dom.js";
 
 export function initHabitHeaderMenu() {
   workArea.addEventListener("contextmenu", (event) => {

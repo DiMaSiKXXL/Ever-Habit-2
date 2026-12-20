@@ -1,5 +1,5 @@
-import { openDB, STORE_NAME, MARKS_STORE_NAME } from "./db.js";
-import { showToast } from "./toast.js";
+import { openDB, STORE_NAME, MARKS_STORE_NAME } from "@/js/shared/db/db.js";
+import { showToast } from "@/js/shared/ui/toast.js";
 
 /**
  * Читает все привычки из IndexedDB.

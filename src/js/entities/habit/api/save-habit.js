@@ -1,4 +1,4 @@
-import { openDB, STORE_NAME } from "./db.js";
+import { openDB, STORE_NAME } from "@/js/shared/db/db.js";
 
 export function saveHabit(habit) {
   return openDB().then((db) => {
