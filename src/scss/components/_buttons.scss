@@ -72,6 +72,7 @@
   padding: $space-2xs $space-xs;
   border-radius: $border-radius-sm;
   gap: $space-2xs;
+  text-wrap: nowrap;
 
   .btn__svg {
     width: $size-md;

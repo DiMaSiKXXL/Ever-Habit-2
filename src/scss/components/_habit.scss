@@ -49,6 +49,7 @@
     @extend %flex-between-center;
 
     .left-side {
+      @extend %ellipsis;
     }
 
     .right-side {
@@ -57,11 +58,13 @@
     &__name {
       font-weight: 700;
       color: var(--habit-header-name-color);
+      @extend %ellipsis;
     }
 
     &__description {
       font-size: var(--font-size-sm);
       color: var(--habit-header-description-color);
+      @extend %ellipsis;
     }
 
     .mark-btn {
